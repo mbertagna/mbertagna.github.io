@@ -8,7 +8,7 @@ tocOpen = false
 
 ## About Michael
 
-Michael Bertagna is a software engineer who brings a scientific, research-driven approach to engineering challenges. He is currently completing a Master of Science in Computer Science at Northwestern University, with a focus on Machine Learning and AI. He also holds a Bachelor of Science in Biochemistry and Molecular Biology, which informs his approach to solving problems. Michael focuses on building intelligent, data-driven systems that deliver a measurable impact.
+Michael Bertagna is a software engineer who brings a scientific, research-driven approach to engineering challenges. He recently completed a Master of Science in Computer Science at Northwestern University, with a focus on Machine Learning and AI. He also holds a Bachelor of Science in Biochemistry and Molecular Biology, which informs his approach to solving problems. Michael focuses on building intelligent, data-driven systems that deliver a measurable impact.
 
 ## Michael's Interests
 
