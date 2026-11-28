@@ -1,7 +1,7 @@
 {{ with site.Params.chat }}
 {{ if and .workerUrl .turnstileSiteKey }}
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onCareerTurnstile" async defer></script>
-<div class="career-chat">
+<div class="career-chat" data-worker-url="{{ .workerUrl }}">
   <button type="button" class="career-chat-toggle" aria-expanded="false" aria-controls="career-chat-panel">Ask about Michael</button>
   <form id="career-chat-panel" class="career-chat-panel" hidden>
     <div class="career-chat-log" aria-live="polite"></div>
@@ -22,8 +22,8 @@
 </style>
 <script>
   (function () {
-    const workerUrl = {{ .workerUrl | jsonify }};
     const root = document.querySelector(".career-chat");
+    const workerUrl = root.dataset.workerUrl;
     const toggle = root.querySelector(".career-chat-toggle");
     const panel = root.querySelector(".career-chat-panel");
     const log = root.querySelector(".career-chat-log");
@@ -31,7 +31,7 @@
     const history = [];
     let widgetId;
     function renderWidget() {
-      if (widgetId !== undefined || !window.turnstile || panel.hasAttribute("hidden")) return;
+      if (widgetId != null || !window.turnstile || panel.hasAttribute("hidden")) return;
       widgetId = window.turnstile.render(root.querySelector(".cf-turnstile"), {
         sitekey: root.querySelector(".cf-turnstile").dataset.sitekey,
       });
