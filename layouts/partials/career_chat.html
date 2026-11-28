@@ -1,0 +1,78 @@
+{{ with site.Params.chat }}
+{{ if and .workerUrl .turnstileSiteKey }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onCareerTurnstile" async defer></script>
+<div class="career-chat">
+  <button type="button" class="career-chat-toggle" aria-expanded="false" aria-controls="career-chat-panel">Ask about Michael</button>
+  <form id="career-chat-panel" class="career-chat-panel" hidden>
+    <div class="career-chat-log" aria-live="polite"></div>
+    <div class="cf-turnstile" data-sitekey="{{ .turnstileSiteKey }}"></div>
+    <label class="career-chat-label" for="career-chat-input">Question</label>
+    <textarea id="career-chat-input" maxlength="500" rows="3" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</div>
+<style>
+  .career-chat { position: fixed; right: 16px; bottom: 16px; z-index: 1000; font: 16px/1.4 system-ui, sans-serif; }
+  .career-chat-toggle, .career-chat-panel button { background: #1d4e89; color: #fff; border: 0; border-radius: 999px; padding: 0.7rem 1rem; cursor: pointer; }
+  .career-chat-panel { width: min(22rem, calc(100vw - 2rem)); margin-top: 0.5rem; padding: 0.8rem; background: #fff; color: #111; border: 1px solid #d0d7e2; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .career-chat-log { max-height: 16rem; overflow: auto; margin-bottom: 0.6rem; }
+  .career-chat-log p { margin: 0 0 0.5rem; }
+  .career-chat-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .career-chat-panel textarea { width: 100%; box-sizing: border-box; margin: 0.4rem 0; }
+</style>
+<script>
+  (function () {
+    const workerUrl = {{ .workerUrl | jsonify }};
+    const root = document.querySelector(".career-chat");
+    const toggle = root.querySelector(".career-chat-toggle");
+    const panel = root.querySelector(".career-chat-panel");
+    const log = root.querySelector(".career-chat-log");
+    const input = root.querySelector("#career-chat-input");
+    const history = [];
+    let widgetId;
+    function renderWidget() {
+      if (widgetId !== undefined || !window.turnstile || panel.hasAttribute("hidden")) return;
+      widgetId = window.turnstile.render(root.querySelector(".cf-turnstile"), {
+        sitekey: root.querySelector(".cf-turnstile").dataset.sitekey,
+      });
+    }
+    window.onCareerTurnstile = renderWidget;
+    toggle.addEventListener("click", function () {
+      const open = panel.hasAttribute("hidden");
+      panel.toggleAttribute("hidden", !open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        renderWidget();
+        input.focus();
+      }
+    });
+    panel.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const message = input.value.trim();
+      const token = (window.turnstile && document.querySelector("[name='cf-turnstile-response']"))
+        ? document.querySelector("[name='cf-turnstile-response']").value
+        : "";
+      if (!message || !token) return;
+      log.insertAdjacentHTML("beforeend", "<p><strong>You.</strong> " + escapeHtml(message) + "</p>");
+      input.value = "";
+      const response = await fetch(workerUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ message: message, history: history, turnstileToken: token }),
+      });
+      const payload = await response.json().catch(function () { return {}; });
+      const reply = payload.reply || payload.error || "No answer.";
+      history.push({ role: "user", text: message }, { role: "model", text: reply });
+      if (history.length > 8) history.splice(0, history.length - 8);
+      log.insertAdjacentHTML("beforeend", "<p><strong>Michael's site.</strong> " + escapeHtml(reply) + "</p>");
+      if (window.turnstile) window.turnstile.reset();
+    });
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, function (char) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+      });
+    }
+  }());
+</script>
+{{ end }}
+{{ end }}

@@ -7,6 +7,6 @@ draft = false
 
 ## Michael's Contact Information
 
-- Email: [michael3bertagna@gmail.com](mailto:michael3bertagna@gmail.com)
+- Email: [michaelabertagna2025@alum.northwestern.edu](mailto:michaelabertagna2025@alum.northwestern.edu)
 - LinkedIn: [linkedin.com/in/bertagna](https://linkedin.com/in/bertagna)
 - GitHub: [github.com/mbertagna](https://github.com/mbertagna)

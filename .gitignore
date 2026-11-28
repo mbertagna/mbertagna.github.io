@@ -42,6 +42,13 @@ yarn-error.log*
 *.temp
 *.log
 
+# Private career materials and deploy secrets
+/career/private/
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+
 # OS generated files
 Icon?
 

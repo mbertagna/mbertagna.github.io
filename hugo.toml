@@ -57,7 +57,7 @@ ignoreFiles = ["posts/"]
 [params]
   env = "production"
   author = "Michael Bertagna"
-  description = "Personal website and portfolio for Michael Bertagna, computer science student and software engineer."
+  description = "Michael Bertagna is a Data Scientist at 84.51° in New York. He builds agentic AI systems."
   keywords = ["Michael Bertagna", "Software Engineering", "Portfolio", "Computer Science", "Machine Learning"]
   DateFormat = "Jan 2, 2006"
   defaultTheme = "auto"
@@ -69,6 +69,10 @@ ignoreFiles = ["posts/"]
   ShowBreadCrumbs = false
   # mainSections = ["posts"]
   comments = false
+
+  [params.chat]
+    workerUrl = "https://mbertagna-chat.mbertagna.workers.dev"
+    turnstileSiteKey = "0x4AAAAAAGXX7h799JdVYf_U"
 
   [params.label]
     text = "Home"
@@ -83,11 +87,21 @@ ignoreFiles = ["posts/"]
   [params.profileMode]
     enabled = true
     title = "Michael Bertagna"
-    subtitle = "Builder, Researcher, Mentor."
+    subtitle = "Data Scientist at 84.51° in New York, building agent systems."
     imageUrl = "profile_photo.jpg"
     imageWidth = 320
     imageHeight = 320
     imageTitle = "Michael Bertagna"
+
+    [[params.profileMode.buttons]]
+      name = "About"
+      url = "/about/"
+    [[params.profileMode.buttons]]
+      name = "Resume"
+      url = "/resume/"
+    [[params.profileMode.buttons]]
+      name = "Projects"
+      url = "/projects/"
 
   [params.cover]
     hidden = true
@@ -105,7 +119,7 @@ ignoreFiles = ["posts/"]
     url = "https://linkedin.com/in/bertagna"
   [[params.socialIcons]]
     name = "email"
-    url = "mailto:michael3bertagna@gmail.com"
+    url = "mailto:michaelabertagna2025@alum.northwestern.edu"
 
 [privacy.youtube]
   privacyEnhanced = true

@@ -1,0 +1,118 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{gensymb}
+\usepackage{textcomp}
+\usepackage{iftex}
+
+\setlength{\parindent}{0pt}
+\definecolor{accent}{RGB}{0,128,0}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=accent,
+    linkcolor=accent,
+    pdftitle={Michael Bertagna Resume},
+    pdfauthor={Michael Bertagna}
+}
+
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+
+\titleformat{\section}{
+  \large\bfseries\color{accent}
+}{}{0em}{}[\titlerule]
+
+\setlist[itemize]{leftmargin=*, topsep=2pt, partopsep=0pt, itemsep=2pt, parsep=0pt, after=\vspace{3pt}}
+
+\newcommand{\experience}[4]{
+  \textbf{#1 | #2} \hfill #3 \\
+  \textit{#4}
+}
+
+\ifPDFTeX
+\pdfgentounicode=1
+\fi
+
+\titlespacing{\section}{0pt}{4pt}{4pt}
+
+\begin{document}
+\raggedright
+\renewcommand\tabularxcolumn[1]{m{#1}}
+
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+    \begin{tabular}[t]{@{}l@{}}
+        {\Huge \textbf{Michael Bertagna}} \\[6pt]
+        \faIcon{envelope} \href{mailto:michaelabertagna2025@alum.northwestern.edu}{michaelabertagna2025@alum.northwestern.edu} \,|\,
+        \faIcon{phone} 805-279-2355 \\[4pt]
+        \faIcon{linkedin} \href{https://linkedin.com/in/bertagna}{linkedin.com/in/bertagna} \,|\,
+        \faIcon{github} \href{https://github.com/mbertagna}{github.com/mbertagna} \\[4pt]
+        \faIcon{globe} \href{https://mbertagna.github.io/}{mbertagna.github.io}
+    \end{tabular}
+    &
+    \begin{tabular}[t]{@{}r@{}}
+        \textbf{Top Open Source} \\[6pt]
+        \href{https://github.com/mbertagna/draft_buddy}{\color{accent}Draft Buddy} \\
+        \href{https://tet.ciliate.org/common/gne/tet/TGNE_rna_seq_beta.html}{\color{accent}Gene Network Explorer} \\
+        \href{https://colab.research.google.com/drive/1bVkfKrQTRz1beJEg1LKnr-r0M1wAEn4-?usp=sharing}{\color{accent}NASA JPL: Coralign}
+    \end{tabular}
+\end{tabularx}
+
+\section*{Summary}
+Product-minded software engineer drawn to the internals of agent systems: harnesses, tools, context, guardrails, evals, and feedback loops that make models reliable and useful. At 84.51\degree{} (Kroger), building media-planning agents with simple tool interfaces over complex ML and optimization systems that turn performance data into transparent recommendations.
+
+\section*{Education}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{M.S. in Computer Science}, Focus in Machine Learning and AI & \textit{Dec. 2025} \\
+  Northwestern University, Evanston, IL & \textbf{GPA: 4.00/4.00} \\
+\end{tabularx}
+\\[5pt]
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{B.S. in Biochemistry and Molecular Biology}, Minor in Computer Science & \textit{Dec. 2022} \\
+  Chapman University, Orange, CA & \textbf{GPA: 3.90/4.00} \\
+\end{tabularx}
+\textit{Summa Cum Laude, Program Honors, Provost List, Dean's Merit Scholarship}
+
+\section*{Experience}
+\experience{Data Scientist}{84.51\degree{} (Kroger)}{Mar. 2026 -- Present}{New York, NY}
+\begin{itemize}
+    \item Built an \textbf{agent harness} for the Ad Assistant Media Planning Agent, designing \textbf{simple agent-facing tools} over complex ML-derived optimization and historical-performance systems for transparent media-plan recommendations.
+    \item Designed \textbf{agent evaluation frameworks} with \textbf{deterministic checks}, \textbf{LLM judges}, transcript extraction, control cases, and implementation-agnostic suites to measure decision logic, tool usage, presentation quality, and regression risk.
+    \item Investigated \textbf{failure modes}, auth/test-account behavior, and launch feedback; partnered across product, engineering, data science, analytics, and client-facing teams to move agent features through review and lower-environment testing.
+    \item Led an Insights-Led Sales POC combining Databricks KPI pipelines, \textbf{async LLM email generation}, and quality checks, reducing sales-representative KPI curation and email drafting \textbf{from hours to effectively zero} while preserving human review.
+\end{itemize}
+
+\experience{Software Engineer Intern}{Tarana Wireless, Inc.}{Jun. 2025 -- Dec. 2025}{Milpitas, CA}
+\begin{itemize}
+    \item Designed a \textbf{RESTful backend AI platform} using \textbf{Python} and FastAPI, accelerating \textbf{root-cause analysis} and system debugging across distributed systems.
+    \item Built an \textbf{iterative agent execution model} with \textbf{LangGraph}, engineering real-time AI/ML infrastructure via \textbf{MCP} servers and a \textbf{RAG} system.
+\end{itemize}
+
+\experience{Research Specialist}{The University of Chicago}{Aug. 2023 -- Sep. 2024}{Chicago, IL}
+\begin{itemize}
+    \item Designed \textbf{Python data pipelines} for genome-wide RNA-seq and microarray analysis, applying \textbf{unsupervised ML} and hyperparameter optimization to cluster over 20,000 genes.
+    \item Built an interactive \textbf{JavaScript/Bokeh dashboard} for gene-network exploration, accelerating biological hypothesis generation through accessible visualization tooling.
+\end{itemize}
+
+\experience{Software Engineer Intern}{NASA Jet Propulsion Laboratory}{Jun. 2022 -- Aug. 2022}{Pasadena, CA}
+\begin{itemize}
+    \item Co-developed \textbf{Coralign}, an open-source telescope-alignment package, by designing a lightweight iterative algorithm and migrating legacy calibration code from MATLAB to \textbf{Python}.
+    \item Implemented contributor tooling with Sphinx documentation, \textbf{PyTest} coverage, \textbf{GitHub Actions/Jenkins CI}, and Jupyter tutorials for alignment simulations.
+\end{itemize}
+
+\section*{Skills}
+\textbf{Programming:} Python, C++, JavaScript, SQL, algorithms, data structures \\
+\textbf{Agent Systems:} Agent harnesses, tool orchestration, guardrails, context engineering, MCP, LangGraph, FastAPI, RAG \\
+\textbf{Evaluation/Data:} LLM judges, deterministic checks, regression testing, Databricks, Pandas, NumPy, SciPy, Scikit-learn, PyTorch \\
+\textbf{Developer Tools:} Cursor, Claude Code, Codex, Docker, AWS, Git, GitHub Actions, Jenkins, PyTest, Linux/Unix
+
+\end{document}

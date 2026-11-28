@@ -1,17 +1,13 @@
 +++
 title = "Resume"
-description = "Michael Bertagna's up-to-date resume."
+description = "Michael Bertagna's resume. Data Scientist at 84.51° in New York."
 showToc = false
 draft = false
 +++
 
-## Resume Highlights
+## Resume
 
-- Agentic AI Development.
-- Algorithm Design.
-- Machine Learning for Scientific Research.
-
-## Download
+Michael Bertagna is a Data Scientist at 84.51° in New York. He builds agent harnesses and evaluation frameworks. The PDF is the one-page resume. This site's About page is the longer version of the same record.
 
 <a href="/resume.pdf" class="resume-download" target="_blank" rel="noopener">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -22,4 +18,3 @@ draft = false
   </svg>
   Download resume (PDF)
 </a>
-
