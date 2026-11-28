@@ -28,13 +28,18 @@
     const panel = root.querySelector(".career-chat-panel");
     const log = root.querySelector(".career-chat-log");
     const input = root.querySelector("#career-chat-input");
+    const sendBtn = panel.querySelector('button[type="submit"]');
     const history = [];
     let widgetId;
+    let sending = false;
     function renderWidget() {
       if (widgetId != null || !window.turnstile || panel.hasAttribute("hidden")) return;
       widgetId = window.turnstile.render(root.querySelector(".cf-turnstile"), {
         sitekey: root.querySelector(".cf-turnstile").dataset.sitekey,
         appearance: "interaction-only",
+        callback: function () {
+          if (!sending) sendBtn.disabled = false;
+        },
       });
     }
     window.onCareerTurnstile = renderWidget;
@@ -59,20 +64,33 @@
       const token = (window.turnstile && document.querySelector("[name='cf-turnstile-response']"))
         ? document.querySelector("[name='cf-turnstile-response']").value
         : "";
-      if (!message || !token) return;
+      if (sending || !message || !token) return;
+      sending = true;
+      sendBtn.disabled = true;
       log.insertAdjacentHTML("beforeend", "<p><strong>You.</strong> " + escapeHtml(message) + "</p>");
       input.value = "";
-      const response = await fetch(workerUrl, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ message: message, history: history, turnstileToken: token }),
-      });
-      const payload = await response.json().catch(function () { return {}; });
-      const reply = payload.reply || payload.error || "No answer.";
-      history.push({ role: "user", text: message }, { role: "model", text: reply });
-      if (history.length > 8) history.splice(0, history.length - 8);
-      log.insertAdjacentHTML("beforeend", "<p><strong>Michael's site.</strong> " + escapeHtml(reply) + "</p>");
-      if (window.turnstile) window.turnstile.reset();
+      try {
+        const response = await fetch(workerUrl, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ message: message, history: history, turnstileToken: token }),
+        });
+        const payload = await response.json().catch(function () { return {}; });
+        const reply = payload.reply || payload.error || "No answer.";
+        if (payload.reply) {
+          history.push({ role: "user", text: message }, { role: "model", text: reply });
+          if (history.length > 8) history.splice(0, history.length - 8);
+        }
+        log.insertAdjacentHTML("beforeend", "<p><strong>Michael's site.</strong> " + escapeHtml(reply) + "</p>");
+        if (response.ok && window.turnstile && widgetId != null) {
+          window.turnstile.reset(widgetId);
+        }
+      } finally {
+        sending = false;
+        const freshToken = document.querySelector("[name='cf-turnstile-response']");
+        if (!freshToken || !freshToken.value) sendBtn.disabled = true;
+        else sendBtn.disabled = false;
+      }
     });
     function escapeHtml(value) {
       return value.replace(/[&<>"']/g, function (char) {

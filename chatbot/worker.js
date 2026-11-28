@@ -1,7 +1,7 @@
 const MAX_MESSAGE = 500;
 const MAX_HISTORY = 4;
 const MAX_OUTPUT_TOKENS = 200;
-const MAX_PER_HOUR = 8;
+const MAX_PER_HOUR = 40;
 const ALLOWED_ORIGINS = new Set([
   "https://mbertagna.github.io",
   "http://localhost:1313",
@@ -22,10 +22,6 @@ export default {
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const allowed = await underLimit(env, ip);
-    if (!allowed) {
-      return json({ error: "Too many messages. Try again later." }, 429, origin);
-    }
 
     let body;
     try {
@@ -42,6 +38,10 @@ export default {
     const message = cleanText(body.message);
     if (!message || message.length > MAX_MESSAGE) {
       return json({ error: "Message is empty or too long." }, 400, origin);
+    }
+
+    if (!(await underLimit(env, ip))) {
+      return json({ error: "Too many messages. Try again in a few minutes." }, 429, origin);
     }
 
     const history = cleanHistory(body.history);
