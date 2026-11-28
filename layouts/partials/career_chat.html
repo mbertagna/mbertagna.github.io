@@ -7,7 +7,7 @@
     <div class="career-chat-log" aria-live="polite"></div>
     <div class="cf-turnstile" data-sitekey="{{ .turnstileSiteKey }}"></div>
     <label class="career-chat-label" for="career-chat-input">Question</label>
-    <textarea id="career-chat-input" maxlength="500" rows="3" required></textarea>
+    <textarea id="career-chat-input" maxlength="500" rows="2" required placeholder="Ask about his work"></textarea>
     <button type="submit">Send</button>
   </form>
 </div>
@@ -34,6 +34,7 @@
       if (widgetId != null || !window.turnstile || panel.hasAttribute("hidden")) return;
       widgetId = window.turnstile.render(root.querySelector(".cf-turnstile"), {
         sitekey: root.querySelector(".cf-turnstile").dataset.sitekey,
+        appearance: "interaction-only",
       });
     }
     window.onCareerTurnstile = renderWidget;
@@ -44,6 +45,12 @@
       if (open) {
         renderWidget();
         input.focus();
+      }
+    });
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        panel.requestSubmit();
       }
     });
     panel.addEventListener("submit", async function (event) {
