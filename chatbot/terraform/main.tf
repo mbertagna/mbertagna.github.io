@@ -20,7 +20,7 @@ resource "cloudflare_workers_kv_namespace" "context" {
 resource "cloudflare_workers_kv" "career_context" {
   account_id   = var.cloudflare_account_id
   namespace_id = cloudflare_workers_kv_namespace.context.id
-  key_name     = "career"
+  key          = "career"
   value        = file("${path.module}/../context.md")
 }
 
