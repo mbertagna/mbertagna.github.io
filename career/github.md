@@ -4,7 +4,7 @@ The first README below is what GitHub shows on the profile. A push to `main` tha
 
 Profile fields:
 
-- Bio: Data Scientist @ 84.51° (Kroger) | Harnesses, optimization, evals
+- Bio: Data Scientist @ 84.51° (Kroger)
 - Company: 84.51° (Kroger)
 - Location: New York, NY
 - Website: https://mbertagna.github.io

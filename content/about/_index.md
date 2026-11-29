@@ -1,6 +1,6 @@
 +++
 title = "About"
-description = "Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York who builds agent harnesses, optimization, and evals."
+description = "Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York."
 aliases = ["about-me"]
 showToc = true
 tocOpen = false

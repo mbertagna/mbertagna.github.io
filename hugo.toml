@@ -57,7 +57,7 @@ ignoreFiles = ["posts/"]
 [params]
   env = "production"
   author = "Michael Bertagna"
-  description = "Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York. He builds agent harnesses, optimization, and evals."
+  description = "Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York."
   keywords = ["Michael Bertagna", "Software Engineering", "Portfolio", "Computer Science", "Machine Learning"]
   DateFormat = "Jan 2, 2006"
   defaultTheme = "auto"
@@ -87,7 +87,7 @@ ignoreFiles = ["posts/"]
   [params.profileMode]
     enabled = true
     title = "Michael Bertagna"
-    subtitle = "Data Scientist at 84.51° (Kroger) in New York. Agent harnesses, optimization, and evals."
+    subtitle = "Data Scientist at 84.51° (Kroger) in New York."
     imageUrl = "profile_photo.jpg"
     imageWidth = 320
     imageHeight = 320

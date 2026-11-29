@@ -6,7 +6,7 @@ When a fact here changes, update the site, `career/resume.tex`, `career/github.m
 
 ## Who
 
-Michael Bertagna. Data Scientist at 84.51° (Kroger) in New York, building agent harnesses, optimization, and evals.
+Michael Bertagna. Data Scientist at 84.51° (Kroger) in New York.
 
 - Location: New York, NY
 - Email: michaelabertagna2025@alum.northwestern.edu

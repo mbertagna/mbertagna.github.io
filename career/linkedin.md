@@ -4,7 +4,7 @@ Plain text. Paste one block at a time. Nothing here names a company other than e
 
 ## Headline
 
-Data Scientist at 84.51° (Kroger) | Agent harnesses, optimization, evals
+Data Scientist at 84.51° (Kroger)
 
 ## About
 

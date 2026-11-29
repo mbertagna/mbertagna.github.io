@@ -7,7 +7,7 @@ draft = false
 
 ## Resume
 
-Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York. He builds agent harnesses, optimization, and evals. The PDF is the one-page resume. This site's About page is the longer version of the same record.
+Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York. The PDF is the one-page resume. This site's About page is the longer version of the same record.
 
 <a href="/resume.pdf" class="resume-download" target="_blank" rel="noopener">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
