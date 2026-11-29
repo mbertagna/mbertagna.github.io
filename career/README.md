@@ -7,3 +7,5 @@
 A theme from an application reaches `PUBLIC.md` only when Michael asks to change the positioning. That edit still cannot name an employer or say that he is looking.
 
 The phone number in `PUBLIC.md` is for the resume PDF only. The site, GitHub, LinkedIn paste, and chatbot use the alumni email and the public links.
+
+`chatbot/context.md` is the bot's view of the public site (About, projects, publications, contact, and site links). When those pages change, update `context.md` too, then run `terraform apply` in `chatbot/terraform` so the Worker reloads it.

@@ -2,7 +2,7 @@
 
 Positioning: lead with agent harnesses, evaluation, and tools. This file is public. Do not add target employers, application notes, or any statement that Michael is looking for a job.
 
-When a fact here changes, update the site, `career/resume.tex`, `career/github.md`, `career/linkedin.md`, and `chatbot/context.md` in the same change. The phone number belongs on the resume only.
+When a fact here changes, update the site, `career/resume.tex`, `career/github.md`, `career/linkedin.md`, and `chatbot/context.md` in the same change. Keep `chatbot/context.md` aligned with the public site pages. The phone number belongs on the resume only.
 
 ## Who
 
