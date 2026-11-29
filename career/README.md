@@ -8,4 +8,4 @@ A theme from an application reaches `PUBLIC.md` only when Michael asks to change
 
 The phone number in `PUBLIC.md` is for the resume PDF only. The site, GitHub, LinkedIn paste, and chatbot use the alumni email and the public links.
 
-`chatbot/context.md` is the bot's view of the public site (About, projects, publications, contact, and site links). When those pages change, update `context.md` too, then run `terraform apply` in `chatbot/terraform` so the Worker reloads it.
+`chatbot/context.md` is the bot's view of the public site (About, projects, publications, contact, and site links). It is stored in Workers KV, not in the script binding. When those pages change, update `context.md` and run `terraform apply` in `chatbot/terraform` to upload the new text and redeploy the Worker.

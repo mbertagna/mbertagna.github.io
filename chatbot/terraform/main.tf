@@ -12,6 +12,18 @@ resource "cloudflare_workers_kv_namespace" "limits" {
   title      = "mbertagna-chat-limits"
 }
 
+resource "cloudflare_workers_kv_namespace" "context" {
+  account_id = var.cloudflare_account_id
+  title      = "mbertagna-chat-context"
+}
+
+resource "cloudflare_workers_kv" "career_context" {
+  account_id   = var.cloudflare_account_id
+  namespace_id = cloudflare_workers_kv_namespace.context.id
+  key_name     = "career"
+  value        = file("${path.module}/../context.md")
+}
+
 resource "cloudflare_workers_script" "chat" {
   account_id = var.cloudflare_account_id
   name               = "mbertagna-chat"
@@ -22,11 +34,6 @@ resource "cloudflare_workers_script" "chat" {
   plain_text_binding {
     name = "GEMINI_MODEL"
     text = var.gemini_model
-  }
-
-  plain_text_binding {
-    name = "CAREER_CONTEXT"
-    text = file("${path.module}/../context.md")
   }
 
   secret_text_binding {
@@ -43,4 +50,11 @@ resource "cloudflare_workers_script" "chat" {
     name         = "LIMITS"
     namespace_id = cloudflare_workers_kv_namespace.limits.id
   }
+
+  kv_namespace_binding {
+    name         = "CONTEXT"
+    namespace_id = cloudflare_workers_kv_namespace.context.id
+  }
+
+  depends_on = [cloudflare_workers_kv.career_context]
 }
