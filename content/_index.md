@@ -2,4 +2,4 @@
 title: "Home"
 ---
 
-Michael Bertagna is a Data Scientist at 84.51° in New York. He builds agentic AI systems.
+Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York. He builds agent harnesses, optimization, and evals.

@@ -4,8 +4,8 @@ The first README below is what GitHub shows on the profile. A push to `main` tha
 
 Profile fields:
 
-- Bio: Data Scientist @ 84.51° | Agentic AI — harnesses, evals, tools
-- Company: 84.51°
+- Bio: Data Scientist @ 84.51° (Kroger) | Harnesses, optimization, evals
+- Company: 84.51° (Kroger)
 - Location: New York, NY
 - Website: https://mbertagna.github.io
 - Pins: draft_buddy, ddpm-whitened-score-diffusion, mbertagna.github.io, prompter
@@ -14,9 +14,9 @@ Profile fields:
 
 # Michael Bertagna
 
-Data Scientist at 84.51° in New York. I build agent harnesses, the tools around them, and the evaluations that tell us whether they work.
+Data Scientist at 84.51° (Kroger) in New York. I build agent harnesses: agent-facing tools, optimization and ML underneath, and evaluations with deterministic checks and LLM judges so behavior is measurable before launch.
 
-I am at 84.51°, where I build media-planning agents: simple tools over ML and optimization systems, plus evaluation frameworks with deterministic checks and LLM judges. Before that I built an agent platform at Tarana Wireless (LangGraph, MCP, RAG), gene-network research software at the University of Chicago, and Coralign, an open-source alignment package, at NASA JPL.
+I care most about optimization and building algorithms from data that agents and products can rely on. Before 84.51° (Kroger) I built an agent platform at Tarana Wireless (LangGraph, MCP, RAG), gene-network research software at the University of Chicago, and Coralign, an open-source alignment package, at NASA JPL.
 
 M.S. Computer Science (machine learning and AI), Northwestern University, 2025.
 
@@ -28,9 +28,7 @@ M.S. Computer Science (machine learning and AI), Northwestern University, 2025.
 
 # Michael Bertagna
 
-Michael Bertagna is a Data Scientist at 84.51° in New York. He builds agent harnesses, the tools around them, and the evaluations that tell us whether they work.
-
-At 84.51° he builds media-planning agents: simple tools over ML and optimization systems, plus evaluation frameworks with deterministic checks and LLM judges. Previously he built an agent platform at Tarana Wireless, gene-network research software at the University of Chicago, and Coralign at NASA JPL.
+Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York. He builds agent harnesses, optimization-backed tooling, and evaluation frameworks so agent behavior is measurable before launch. He is especially interested in optimization and building algorithms from data. Previously he built an agent platform at Tarana Wireless, research software at the University of Chicago, and Coralign at NASA JPL.
 
 M.S. Computer Science (machine learning and AI), Northwestern University, 2025.
 

@@ -1,6 +1,6 @@
 +++
 title = "About"
-description = "Michael Bertagna is a Data Scientist at 84.51° in New York who builds agentic AI systems."
+description = "Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York who builds agent harnesses, optimization, and evals."
 aliases = ["about-me"]
 showToc = true
 tocOpen = false
@@ -8,9 +8,7 @@ tocOpen = false
 
 ## About Michael
 
-Michael Bertagna is a Data Scientist at 84.51° in New York. He builds agentic AI systems: previously an agent platform at Tarana Wireless, research at the University of Chicago, and vision software at NASA JPL. He holds an M.S. in Computer Science, focused on machine learning and AI, from Northwestern University.
-
-At 84.51° he builds media-planning agents: simple tool interfaces over ML and optimization systems that turn performance data into transparent recommendations, plus the evaluation harnesses that check those agents.
+Michael Bertagna is a Data Scientist at 84.51° (Kroger) in New York. He builds agent harnesses: agent-facing tools, optimization and ML systems underneath them, and evaluation frameworks with deterministic checks and LLM judges so behavior is measurable before launch. He is especially interested in optimization and in building algorithms from data that agents and products can rely on. Previously he built an agent platform at Tarana Wireless, research software at the University of Chicago, and vision tooling at NASA JPL. He holds an M.S. in Computer Science, focused on machine learning and AI, from Northwestern University.
 
 ## Experience
 
